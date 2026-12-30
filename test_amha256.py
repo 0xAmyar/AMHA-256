@@ -1,0 +1,29 @@
+import unittest
+from amha256 import amha256
+
+class AMHA256Tests(unittest.TestCase):
+    def test_digest_length(self):
+        self.assertEqual(len(amha256("hello")), 64)
+
+    def test_hex_output(self):
+        digest = amha256("hello")
+        self.assertTrue(all(c in "0123456789abcdef" for c in digest))
+
+    def test_deterministic(self):
+        self.assertEqual(amha256("AMHA"), amha256("AMHA"))
+
+    def test_different_inputs(self):
+        self.assertNotEqual(amha256("hello"), amha256("Hello"))
+
+    def test_utf8(self):
+        self.assertEqual(amha256("سلام"), amha256("سلام".encode("utf-8")))
+
+    def test_bytes_and_bytearray(self):
+        self.assertEqual(amha256(b"abc"), amha256(bytearray(b"abc")))
+
+    def test_type_error(self):
+        with self.assertRaises(TypeError):
+            amha256(123)
+
+if __name__ == "__main__":
+    unittest.main()
