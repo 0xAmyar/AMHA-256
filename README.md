@@ -94,6 +94,21 @@ for production security.
 - Input: "AMHA-256 Benchmark " repeated 1000 times
 - Timer: time.perf_counter()
 
+## Performance Comparison
+
+Based on 5 benchmark runs:
+
+| Metric | AMHA-256 | SHA-256 |
+|---|---:|---:|
+| Median | 1.9668s | 0.0015s |
+| Minimum | 1.9530s | 0.0011s |
+| Maximum | 2.0747s | 0.0018s |
+
+SHA-256 is significantly faster in this test.
+
+These results measure implementation speed,
+not cryptographic security.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
