@@ -70,6 +70,22 @@ Experimental / educational. The design has not undergone independent
 cryptanalysis, formal review, or security testing. A 256-bit output alone does
 not imply 256-bit security.
 
+## Benchmark Results
+
+Test environment:
+- Python 3.13
+- Windows
+- 100 iterations
+
+| Algorithm | Execution Time |
+|---|---:|
+| AMHA-256 | 1.9377 s |
+| SHA-256 | 0.0023 s |
+
+Note: Results are environment-dependent.
+AMHA-256 is experimental and not intended
+for production security.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
