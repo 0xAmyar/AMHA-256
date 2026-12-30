@@ -86,6 +86,14 @@ Note: Results are environment-dependent.
 AMHA-256 is experimental and not intended
 for production security.
 
+### Test Environment
+
+- Operating System: Windows
+- Python Version: 3.13
+- Iterations: 100
+- Input: "AMHA-256 Benchmark " repeated 1000 times
+- Timer: time.perf_counter()
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
