@@ -109,6 +109,18 @@ SHA-256 is significantly faster in this test.
 These results measure implementation speed,
 not cryptographic security.
 
+### Memory Usage
+
+Peak Python-tracked memory measured with tracemalloc:
+
+| Algorithm | Peak Memory |
+|---|---:|
+| AMHA-256 | 122.06 KB |
+| SHA-256 | 25.52 KB |
+
+AMHA-256 used approximately 4.8x more
+Python-tracked memory in this test.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
