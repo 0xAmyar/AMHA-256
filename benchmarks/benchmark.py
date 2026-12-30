@@ -2,11 +2,15 @@ import time
 import hashlib
 import sys
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from amha256 import amha256
 
 data = "AMHA-256 Benchmark " * 1000
+iterations = 100
+runs = 5
 
 algorithms = {
     "AMHA-256": lambda: amha256(data),
@@ -14,11 +18,17 @@ algorithms = {
 }
 
 for name, function in algorithms.items():
-    start = time.perf_counter()
+    results = []
 
-    for _ in range(100):
-        function()
+    for _ in range(runs):
+        start = time.perf_counter()
 
-    elapsed = time.perf_counter() - start
+        for _ in range(iterations):
+            function()
 
-    print(f"{name}: {elapsed:.4f} seconds")
+        results.append(time.perf_counter() - start)
+
+    print(f"{name}:")
+    print(f"  Median: {median(results):.4f} seconds")
+    print(f"  Min: {min(results):.4f} seconds")
+    print(f"  Max: {max(results):.4f} seconds")
