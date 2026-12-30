@@ -2,6 +2,18 @@ import unittest
 from amha256 import amha256
 
 class AMHA256Tests(unittest.TestCase):
+    def test_empty_input(self):
+        self.assertEqual(len(amha256("")), 64)
+
+    def test_long_input(self):
+        self.assertEqual(len(amha256("A" * 10000)), 64)
+
+    def test_whitespace(self):
+        self.assertNotEqual(amha256("hello"), amha256("hello "))
+
+    def test_unicode(self):
+        self.assertNotEqual(amha256("سلام"), amha256("سلام!"))
+        
     def test_digest_length(self):
         self.assertEqual(len(amha256("hello")), 64)
 
