@@ -1,5 +1,9 @@
 import time
 import hashlib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from amha256 import amha256
 
 data = "AMHA-256 Benchmark " * 1000
