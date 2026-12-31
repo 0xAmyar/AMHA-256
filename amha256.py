@@ -119,12 +119,12 @@ def amha256(data: bytes | bytearray | memoryview | str) -> str:
     else:
         raise TypeError("data must be str or a bytes-like object")
 
-    bit_length = len(raw) * 8
+    # Include the domain separator in the encoded message length.
+    message = _DOMAIN + raw
+    bit_length = len(message) * 8
 
     if bit_length >= (1 << 64):
         raise ValueError("input is too large for the 64-bit length field")
-
-    message = _DOMAIN + raw
 
     padded = message + b"\x80"
     padded += b"\x00" * ((56 - (len(padded) % 64)) % 64)
