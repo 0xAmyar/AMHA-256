@@ -47,6 +47,7 @@ def _compress(state: tuple[int, ...], block: bytes) -> tuple[int, ...]:
     schedule_c = _SCHEDULE_C
     constants = _K
     mask = _MASK
+    append = words.append
 
     # Message schedule
     for i in range(16, 32):
@@ -62,7 +63,7 @@ def _compress(state: tuple[int, ...], block: bytes) -> tuple[int, ...]:
             ^ schedule_c[i - 16]
         ) & mask
 
-        words.append(new_word)
+        append(new_word)
 
     a, b, c, d, e, f, g, h = state
 
@@ -86,22 +87,22 @@ def _compress(state: tuple[int, ...], block: bytes) -> tuple[int, ...]:
         t1 = (h + sigma_e + choose + constants[i] + words[i]) & mask
         t2 = (sigma_a + majority) & mask
 
-        a, b, c, d, e, f, g, h = (
-            (t1 + t2) & mask,
-            a,
-            b,
-            c,
-            (d + t1) & mask,
-            e,
-            f,
-            g,
+        new_a = (t1 + t2) & mask
+        new_e = (d + t1) & mask
+
+        h, g, f, e, d, c, b, a = (
+            g, f, e, new_e, c, b, a, new_a
         )
 
-    result = (a, b, c, d, e, f, g, h)
-
-    return tuple(
-        (old + new) & mask
-        for old, new in zip(state, result)
+    return (
+        (state[0] + a) & mask,
+        (state[1] + b) & mask,
+        (state[2] + c) & mask,
+        (state[3] + d) & mask,
+        (state[4] + e) & mask,
+        (state[5] + f) & mask,
+        (state[6] + g) & mask,
+        (state[7] + h) & mask,
     )
 
 
